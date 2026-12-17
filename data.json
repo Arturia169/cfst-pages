@@ -3,7 +3,7 @@
   "updated_at_iso": "2026-12-18T01:46:12+08:00",
   "updated_at_display": "2026-12-18 01:46:12",
   "isp_label": "中国移动宽带直连",
-  "interval_minutes": 10,
+  "interval_minutes": 1440,
   "port": 443,
   "remark_prefix_v4": "CF",
   "remark_prefix_v6": "CFv6",

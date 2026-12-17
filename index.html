@@ -534,10 +534,10 @@
       </div>
     </section>
 
-    <!-- Row 4: 12h History Trend -->
+    <!-- Row 4: History Trend -->
     <section class="panel">
       <div class="panel-head">
-        <div class="panel-title">近 12 小时性能趋势</div>
+        <div class="panel-title">近期测速性能趋势</div>
         <div class="panel-sub" style="display:flex;gap:14px;">
           <span><span style="color:var(--emerald);">●</span> 最快速度 (MB/s)</span>
           <span><span style="color:var(--cyan);">--</span> 最低延迟 (ms)</span>
@@ -964,11 +964,13 @@
         `;
       }
 
+      const multiDay = hist.length >= 2 && (hist[0].time_display || '').slice(0, 10) !== (hist[hist.length - 1].time_display || '').slice(0, 10);
       const step = Math.max(1, Math.floor(hist.length / 7));
       let xLbls = '';
       hist.forEach((h, i) => {
         if (i === 0 || i === hist.length - 1 || i % step === 0) {
-          xLbls += `<text x="${xAt(i)}" y="${H - 8}" fill="#8b9bb4" font-size="11" font-family="monospace" text-anchor="middle">${(h.time_display || '').slice(11, 16)}</text>`;
+          const lbl = multiDay ? (h.time_display || '').slice(5, 16) : (h.time_display || '').slice(11, 16);
+          xLbls += `<text x="${xAt(i)}" y="${H - 8}" fill="#8b9bb4" font-size="11" font-family="monospace" text-anchor="middle">${lbl}</text>`;
         }
       });
 
@@ -1056,7 +1058,8 @@
       document.getElementById('ratioProxy').style.width = ((prx / total) * 100).toFixed(1) + '%';
 
       document.getElementById('kpiTime').textContent = (appData.updated_at_display || '--').slice(5);
-      document.getElementById('kpiInterval').textContent = `每 ${appData.interval_minutes || 10} 分钟自动优选`;
+      const iv = appData.interval_minutes || 10;
+      document.getElementById('kpiInterval').textContent = iv >= 1440 ? '每天 20:30 自动优选' : (iv >= 60 ? `每 ${Math.round(iv / 60)} 小时自动优选` : `每 ${iv} 分钟自动优选`);
       document.getElementById('kpiSpeedCountSub').textContent = `实测下载 ${appData.speed_count || 0} 个 · 握手优选 ${appData.httping_count || 0} 个`;
 
       renderDdnsPanel();
