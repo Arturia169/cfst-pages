@@ -436,6 +436,7 @@
       if (!appData) return;
       const base = getSubscriptionBaseUrl();
       const items = [
+        { title: '亚太低延迟专线 ADDAPI', file: 'addressesapi_apac.txt', count: `${appData.apac_count ?? 0} 节点` },
         { title: '全量双栈 ADDAPI', file: 'addressesapi.txt', count: `${appData.total_count} 节点` },
         { title: '仅实测高速 ADDAPI', file: 'addressesapi_fast.txt', count: `${appData.speed_count} 节点` },
         { title: '仅官方 CF（全端口可用）', file: 'addressesapi_official.txt', count: `${appData.official_count} 节点` },
@@ -462,6 +463,7 @@
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       return appData.latest.filter(n => {
         if (typeFilter === 'SPEED' && n.tier !== 'speed') return false;
+        if (typeFilter === 'APAC' && n.continent !== '亚太' && n.continent !== '大洋洲') return false;
         if (typeFilter === 'V4' && n.stack !== 'v4') return false;
         if (typeFilter === 'V6' && n.stack !== 'v6') return false;
         if (sourceFilter !== 'ALL' && n.source !== sourceFilter) return false;
@@ -483,12 +485,14 @@
       const all = appData.latest || [];
       const tCounts = {
         ALL: all.length,
+        APAC: all.filter(n => n.continent === '亚太' || n.continent === '大洋洲').length,
         SPEED: all.filter(n => n.tier === 'speed').length,
         V4: all.filter(n => n.stack === 'v4').length,
         V6: all.filter(n => n.stack === 'v6').length,
       };
       const tBtns = [
         ['ALL', `全部节点 (${tCounts.ALL})`],
+        ['APAC', `仅亚太节点 (${tCounts.APAC})`],
         ['SPEED', `仅实测下载 (${tCounts.SPEED})`],
         ['V4', `仅 IPv4 (${tCounts.V4})`],
         ['V6', `仅 IPv6 (${tCounts.V6})`],
