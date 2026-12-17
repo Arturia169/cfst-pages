@@ -205,7 +205,7 @@
     .seg-btn.active { background: rgba(56, 189, 248, 0.2); color: #e0f2fe; }
 
     /* Region Heatmap List */
-    .region-list { display: flex; flex-direction: column; gap: 7px; max-height: 295px; overflow-y: auto; padding-right: 2px; }
+    .region-list { display: flex; flex-direction: column; gap: 7px; max-height: 345px; overflow-y: auto; padding-right: 2px; }
     .region-row {
       cursor: pointer; display: grid; grid-template-columns: 128px 1fr 84px 66px; align-items: center; gap: 10px;
       padding: 8px 10px; border-radius: 9px; background: var(--surface-2); border: 1px solid transparent;
@@ -221,7 +221,7 @@
     .region-lat { text-align: right; font-family: var(--mono); font-size: 0.76rem; color: var(--text-2); }
 
     /* Compact Subscriptions List inside Right Tab */
-    .sub-list { display: flex; flex-direction: column; gap: 7px; max-height: 295px; overflow-y: auto; padding-right: 2px; }
+    .sub-list { display: flex; flex-direction: column; gap: 7px; max-height: 345px; overflow-y: auto; padding-right: 2px; }
     .sub-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
@@ -1032,7 +1032,7 @@
         topSpeedIp = topSpd.ip;
         document.getElementById('kpiSpeed').textContent = Number(topSpd.speed).toFixed(2);
         document.getElementById('kpiMbps').textContent = `≈ ${Math.round(topSpd.speed * 8)} Mbps`;
-        document.getElementById('kpiSpeedSub').textContent = `${topSpd.ip} · ${topSpd.region} ${topSpd.colo} (${topSpd.source === 'official' ? '官方' : '反代'})`;
+        document.getElementById('kpiSpeedSub').textContent = `${topSpd.ip} · ${topSpd.colo} ${topSpd.source === 'official' ? '官方' : '反代'}`;
         document.getElementById('copyTopIpBtn').style.display = 'inline-flex';
       } else {
         topSpeedIp = '';
