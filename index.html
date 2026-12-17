@@ -229,6 +229,17 @@
       </div>
     </section>
 
+    <!-- Custom Preferred IP Domains (Cloudflare DDNS) -->
+    <section class="card" id="ddnsSection" style="display:none;">
+      <div class="card-head">
+        <div class="card-title">
+          <span>自建优选域名（Cloudflare 灰云仅 DNS · TTL <span id="ddnsTtl">60</span>s 自动轮换）</span>
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted);" id="ddnsMeta">--</div>
+      </div>
+      <div class="api-grid" id="ddnsGrid"></div>
+    </section>
+
     <!-- Subscriptions & Port Switcher -->
     <section class="card">
       <div class="card-head">
@@ -768,10 +779,39 @@
       }
 
       renderPorts();
+      renderDdnsCards();
       renderApiCards();
       renderFilters();
       renderTable();
       renderChart();
+    }
+
+    function renderDdnsCards() {
+      const sec = document.getElementById('ddnsSection');
+      const ddns = appData && appData.ddns;
+      if (!ddns || !ddns.enabled || !Array.isArray(ddns.records) || !ddns.records.length) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'flex';
+      document.getElementById('ddnsTtl').textContent = String(ddns.ttl || 60);
+      document.getElementById('ddnsMeta').textContent = ddns.updated_at ? `上次同步: ${ddns.updated_at}` : '';
+      document.getElementById('ddnsGrid').innerHTML = ddns.records.map(r => {
+        const allIps = [...(r.ips_v4 || []), ...(r.ips_v6 || [])];
+        const ipText = allIps.length ? allIps.join(' · ') : '暂无记录';
+        const stBadge = r.status === 'updated'
+          ? '<span class="tag tag-official">已更新</span>'
+          : (r.status === 'kept' ? '<span class="tag tag-proxy">沿用旧记录</span>' : '<span class="tag tag-v4">无变动</span>');
+        return `
+          <div class="api-item">
+            <div class="api-item-top">
+              <div><span class="api-tag">${r.label}</span> ${stBadge}</div>
+              <button class="btn btn-sm btn-primary" onclick="copyText('${r.fqdn}', '已复制优选域名: ${r.fqdn}')">复制域名</button>
+            </div>
+            <div class="mono" style="font-size:0.86rem; color:#7dd3fc; font-weight:600;">${r.fqdn}</div>
+            <div class="api-url" title="${ipText}">${r.desc} · ${ipText}</div>
+          </div>`;
+      }).join('');
     }
 
     async function loadData(manual = false) {
